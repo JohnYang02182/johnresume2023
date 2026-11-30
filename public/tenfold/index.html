@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f5ef">
+<meta name="description" content="Tenfold: ten practical TOEIC words every day, with English definitions, example sentences, pronunciation, and a personal wordbook.">
+<title>Tenfold — Your daily TOEIC wordbook</title>
+<style>
+:root{color-scheme:light;--bg:#f6f6f1;--surface:#fffefa;--surface2:#f0f3ea;--ink:#20352f;--muted:#6c7b73;--line:#e2e8de;--green:#276a51;--green-strong:#18543d;--green-soft:#dcebe1;--orange:#b36d35;--orange-soft:#fbefdf;--shadow:0 16px 48px rgba(25,51,37,.045);--radius:22px}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101a17;--surface:#192822;--surface2:#1f342c;--ink:#e6f0e8;--muted:#a3b5aa;--line:#30453a;--green:#9cd4b4;--green-strong:#a9e0bd;--green-soft:#294c3c;--orange:#f2bf83;--orange-soft:#423527;--shadow:0 18px 54px rgba(0,0,0,.18)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.55}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--green);outline-offset:3px}::selection{background:var(--green-soft)}
+.site-header{border-bottom:1px solid var(--line);background:var(--surface);position:sticky;top:0;z-index:20}.header-inner{max-width:1200px;margin:auto;padding:16px 30px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:11px;font-size:19px;letter-spacing:-.8px;font-weight:800}.logo{width:34px;height:34px;background:var(--green);color:var(--surface);border-radius:11px;display:grid;place-items:center;transform:rotate(-10deg);font-weight:800;font-size:22px;line-height:1}.logo span{transform:rotate(10deg)}.header-actions{display:flex;align-items:center;gap:10px}.today-badge{border:1px solid var(--line);padding:8px 11px;border-radius:12px;font-size:12px;font-weight:700;color:var(--muted)}.theme-button{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:12px;display:flex;align-items:center;gap:8px;padding:9px 13px;font-size:13px;font-weight:700}.theme-button:hover{border-color:var(--green)}
+.page{max-width:1200px;margin:auto;padding:40px 30px 80px}.eyebrow{display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:2.1px;font-size:11px;font-weight:800;color:var(--green)}.eyebrow::before{content:"";width:8px;height:8px;background:var(--green);border-radius:50%}.intro{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:30px}.intro h1{font-weight:800;line-height:1.12;font-size:clamp(32px,4.2vw,56px);letter-spacing:-2.2px;margin:16px 0}.intro h1 em{font-style:normal;color:var(--green)}.intro p{max-width:550px;color:var(--muted);margin:0;font-size:15px}.goal{background:var(--green-soft);border-radius:18px;padding:20px 22px;min-width:200px}.goal .small{font-size:12px;font-weight:700;color:var(--green)}.goal strong{display:block;margin-top:5px;font-size:20px;letter-spacing:-.5px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:24px;align-items:start}.main-column{min-width:0}.tabs{display:flex;gap:7px;border-bottom:1px solid var(--line);margin-bottom:22px}.tab{border:0;background:none;color:var(--muted);padding:14px 16px;font-weight:750;font-size:14px;border-bottom:3px solid transparent;margin-bottom:-1px;display:flex;gap:9px;align-items:center}.tab[aria-selected="true"]{color:var(--green);border-color:var(--green)}.tab-counter{font-size:11px;background:var(--surface2);border-radius:20px;padding:2px 8px;color:var(--muted)}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.section-title h2{font-size:19px;letter-spacing:-.6px;margin:0}.section-title span{font-size:12px;color:var(--muted)}.word-list{display:grid;gap:14px}.word-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}.word-card.saved{border-color:var(--green)}.word-card.skipped{opacity:.72}.word-meta{display:flex;align-items:start;justify-content:space-between;gap:12px}.word-title{display:flex;align-items:baseline;gap:11px;flex-wrap:wrap}.word-title h3{font-size:25px;letter-spacing:-1px;line-height:1.15;margin:0}.pos{font-size:12px;font-weight:750;color:var(--green);background:var(--green-soft);padding:3px 9px;border-radius:8px}.number{font-size:11px;color:var(--muted);font-weight:700}.definition{margin:12px 0 0;color:var(--muted);font-size:14px}.example{padding:14px 17px;margin:18px 0 0;background:var(--surface2);border-left:3px solid var(--green);border-radius:0 12px 12px 0;font-size:14px;font-style:italic}.card-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);padding:10px 14px;font-size:13px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px}.btn:hover{border-color:var(--green)}.btn.primary{background:var(--green);color:var(--surface);border-color:var(--green)}:root[data-theme="dark"] .btn.primary{color:#0f2319}.btn.primary:hover{filter:brightness(.92)}.btn.quiet{color:var(--muted)}.btn .symbol{font-size:16px;line-height:1}.status{font-size:12px;font-weight:750;color:var(--muted)}.status.keep{color:var(--green)}.status.skip{color:var(--orange)}
+.sidebar{position:sticky;top:105px;display:grid;gap:17px}.side-card{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}.side-kicker{text-transform:uppercase;letter-spacing:1.5px;font-weight:800;font-size:10px;color:var(--muted)}.side-card h3{margin:6px 0 15px;letter-spacing:-.5px;font-size:18px}.ring{width:132px;height:132px;margin:8px auto 15px;border-radius:50%;background:conic-gradient(var(--green) 0 var(--progress,0%),var(--surface2) var(--progress,0%) 100%);display:grid;place-items:center}.ring-inner{width:104px;height:104px;border-radius:50%;background:var(--surface);display:flex;align-items:center;justify-content:center;flex-direction:column}.ring-inner strong{font-size:31px;line-height:1.1}.ring-inner span{color:var(--muted);font-size:11px}.progress-stat{display:flex;justify-content:space-between;margin-top:10px;color:var(--muted);font-size:13px}.progress-stat strong{color:var(--ink)}.line{height:1px;background:var(--line);margin:19px 0}.countdown{font-variant-numeric:tabular-nums;font-weight:800;font-size:23px;letter-spacing:-1px}.hint{color:var(--muted);font-size:12px;margin-top:9px}.tip{background:var(--green-soft);border:0}.tip p{font-size:13px;margin:0;color:var(--ink)}.tip .sparkle{font-size:20px;margin-bottom:8px}.search-wrap{display:flex;gap:10px;align-items:center;margin:3px 0 20px}.search{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:13px 15px;font-size:14px}.search::placeholder{color:var(--muted)}.empty{padding:58px 24px;border:1px dashed var(--line);border-radius:var(--radius);text-align:center;background:var(--surface)}.empty-icon{font-size:36px;margin-bottom:10px}.empty h3{margin:6px 0;font-size:19px}.empty p{font-size:13px;color:var(--muted);margin:0 auto;max-width:330px}.wordbook-actions{display:flex;gap:8px;flex-wrap:wrap}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:55px}.footer span{color:var(--green)}.hidden{display:none!important}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,12px);background:var(--ink);color:var(--surface);padding:11px 18px;border-radius:12px;z-index:100;opacity:0;pointer-events:none;transition:.25s;font-size:13px;font-weight:650;box-shadow:var(--shadow)}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr) 245px;gap:16px}.sidebar{top:92px}.goal{display:none}.page{padding:32px 22px 70px}.word-card{padding:20px}}
+@media(max-width:720px){.header-inner{padding:12px 17px}.today-badge{display:none}.page{padding:26px 16px 54px}.intro{margin-bottom:24px}.intro h1{letter-spacing:-1.4px;margin:13px 0;font-size:39px}.intro p{font-size:14px}.layout{display:flex;flex-direction:column}.main-column{width:100%}.sidebar{position:static;display:grid;grid-template-columns:1fr 1fr;width:100%;order:-1}.side-card{padding:16px}.side-card h3{font-size:16px}.ring{width:95px;height:95px}.ring-inner{width:75px;height:75px}.ring-inner strong{font-size:23px}.ring-inner span{font-size:9px}.countdown{font-size:17px}.sidebar .tip{display:none}.sidebar .line{margin:10px 0}.word-card{padding:18px;border-radius:18px}.word-title h3{font-size:23px}.example{padding:12px}.tab{flex:1;justify-content:center;padding:13px 8px;font-size:12px}.section-title h2{font-size:17px}.section-title span{font-size:11px}.wordbook-actions .btn{font-size:12px}}
+@media(max-width:390px){.brand{font-size:17px}.theme-button{font-size:12px;padding:8px 10px}.intro h1{font-size:34px}.sidebar{gap:10px}.word-title h3{font-size:21px}.btn{padding:9px 11px}.word-card{padding:16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<script>
+try{const saved=localStorage.getItem('tenfold:theme:v2');document.documentElement.dataset.theme=saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="header-inner"><div class="brand"><div class="logo" aria-hidden="true"><span>t</span></div><span>tenfold<span style="color:var(--green)">.</span></span></div><div class="header-actions"><span class="today-badge" id="headerDate">TODAY</span><button class="theme-button" id="themeButton" aria-label="Toggle color theme"><span id="themeGlyph" aria-hidden="true">☾</span><span id="themeLabel">Dark mode</span></button></div></div></header>
+<main class="page"><section class="intro"><div><div class="eyebrow">Your daily English ritual</div><h1>Small steps.<br><em>Big progress.</em></h1><p>Ten useful TOEIC words. Real-world examples. Your personal wordbook. Build a stronger vocabulary, one day at a time.</p></div><div class="goal"><div class="small">YOUR DAILY GOAL</div><strong>10 words · Every day</strong></div></section>
+<div class="layout"><section class="main-column"><div class="tabs" role="tablist" aria-label="Study sections"><button id="todayTab" class="tab" type="button" role="tab" aria-selected="true" aria-controls="todayPanel">✦ Today's words <span class="tab-counter">10</span></button><button id="wordbookTab" class="tab" type="button" role="tab" aria-selected="false" aria-controls="wordbookPanel">▤ My wordbook <span id="savedCounter" class="tab-counter">0</span></button></div>
+<div id="todayPanel" role="tabpanel" aria-labelledby="todayTab"><div class="section-title"><h2 id="todayTitle">Today's collection</h2><span id="todaySubtitle">10 handpicked words</span></div><div class="word-list" id="todayWords"></div></div>
+<div id="wordbookPanel" role="tabpanel" aria-labelledby="wordbookTab" class="hidden"><div class="section-title"><h2>My wordbook</h2><span id="savedSubtitle">0 saved words</span></div><div class="search-wrap"><input class="search" type="search" id="searchWords" placeholder="Search your saved words..." aria-label="Search saved words"></div><div class="wordbook-actions" style="margin-bottom:18px"><button class="btn" id="exportCsv">↓ Export CSV</button><button class="btn" id="exportBackup">↓ Back up wordbook</button><button class="btn quiet" id="importBackup">↑ Restore backup</button><input type="file" id="backupFile" class="hidden" accept="application/json,.json"></div><div class="word-list" id="savedWords"></div></div></section>
+<aside class="sidebar"><div class="side-card"><div class="side-kicker">Today's progress</div><h3>Keep it going</h3><div class="ring" id="progressRing" style="--progress:0%"><div class="ring-inner"><strong id="reviewedCount">0/10</strong><span>reviewed</span></div></div><div class="progress-stat"><span>Saved today</span><strong id="keptCount">0</strong></div><div class="progress-stat"><span>Skipped today</span><strong id="skippedCount">0</strong></div></div><div class="side-card"><div class="side-kicker">Next collection</div><h3>Fresh words tomorrow</h3><div class="countdown" id="countdown">--:--:--</div><div class="hint">Updates automatically at midnight, based on your local time.</div><div class="line"></div><div class="progress-stat"><span>Wordbank</span><strong id="wordBankSize">330 words</strong></div><div class="progress-stat"><span>My wordbook</span><strong id="totalSaved">0 saved</strong></div></div><div class="side-card tip"><div class="sparkle">✦</div><h3>Make it stick.</h3><p>Listen, say the word aloud, then use it in a sentence of your own. Small daily practice adds up.</p></div></aside></div>
+<footer class="footer">Made for steady progress <span>✦</span> Your data stays in this browser. · Tenfold</footer></main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+const WORD_DATA = `
+agenda|noun|A list of matters to discuss at a meeting.|Please review the agenda before tomorrow's meeting.
+appointment|noun|An arranged time to meet someone.|She scheduled an appointment with the sales director.
+attendance|noun|The act of being present at an event.|Attendance at the safety briefing is required.
+authorization|noun|Official permission to take an action.|You need written authorization before ordering equipment.
+briefing|noun|A short meeting that provides important information.|The team attended a briefing about the new policy.
+colleague|noun|A person you work with.|I asked a colleague to review my presentation.
+conference|noun|A formal event for discussion or professional learning.|The company will host a technology conference next month.
+confirmation|noun|A message showing that an arrangement is definite.|We sent a confirmation of your reservation by email.
+department|noun|A division of a company responsible for particular work.|Please contact the accounting department for assistance.
+director|noun|A person who manages a department or organization.|The marketing director approved the campaign.
+employee|noun|A person who works for a company.|Every employee must complete the online training.
+employer|noun|A person or company that provides jobs.|The employer offers flexible working hours.
+executive|noun|A senior manager in an organization.|The executive presented the quarterly results.
+headquarters|noun|The main office of an organization.|Our headquarters is located near the train station.
+internship|noun|A temporary job that provides practical experience.|She completed a three-month internship in finance.
+management|noun|The people who direct and control a business.|Management announced changes to the travel policy.
+meeting|noun|An event where people gather to discuss work.|The project meeting starts at nine o'clock.
+orientation|noun|An introduction to a new job or organization.|New employees attend orientation on their first day.
+personnel|noun|The people employed by an organization.|Personnel records are stored securely.
+policy|noun|An official rule or course of action.|The company's remote-work policy was updated.
+procedure|noun|An established series of steps for doing something.|Follow the procedure when reporting an incident.
+proposal|noun|A formal plan submitted for consideration.|The client asked us to revise our proposal.
+receptionist|noun|A person who welcomes visitors and answers calls.|The receptionist will direct you to the conference room.
+recruitment|noun|The process of finding people to employ.|The recruitment team is reviewing applications.
+resignation|noun|The act of formally leaving a job.|Her resignation will take effect at the end of June.
+schedule|noun|A plan showing when activities will happen.|The updated schedule includes two additional meetings.
+secretary|noun|A person who handles administrative tasks.|The secretary arranged transportation for the visitors.
+supervisor|noun|A person responsible for overseeing staff.|Please ask your supervisor to approve the request.
+teamwork|noun|Cooperation among people working toward a goal.|Good teamwork helped us finish ahead of schedule.
+vacancy|noun|An available job that has not been filled.|The company posted a vacancy for an office assistant.
+acknowledge|verb|To confirm that you have received or noticed something.|Please acknowledge receipt of this email.
+advise|verb|To give someone information or a recommendation.|Our consultant will advise us on the new regulations.
+announce|verb|To make information publicly known.|The company will announce its results on Friday.
+apology|noun|A statement expressing regret for a mistake.|The hotel sent an apology for the inconvenience.
+attachment|noun|A file included with an email.|The revised contract is in the attachment.
+brochure|noun|A small publication describing products or services.|You can find the details in our brochure.
+clarify|verb|To make something easier to understand.|Could you clarify the payment terms?
+communicate|verb|To share information with another person.|Managers should communicate changes clearly.
+complaint|noun|An expression of dissatisfaction.|Customer service resolved the complaint promptly.
+confidential|adjective|Intended to be kept private.|The document contains confidential client information.
+correspondence|noun|Letters and emails exchanged between people.|Keep a record of all customer correspondence.
+deadline|noun|The latest time by which something must be completed.|The deadline for applications is December 15.
+deliver|verb|To bring something to a person or place.|The courier will deliver the package tomorrow.
+describe|verb|To explain what someone or something is like.|Please describe the issue in your support request.
+distribute|verb|To give something out to several people.|The team will distribute the materials after lunch.
+draft|noun|An early version of a document.|I prepared a draft of the annual report.
+enclosed|adjective|Included with a letter or email.|Please review the enclosed invoice.
+feedback|noun|Comments or opinions about someone's work.|We appreciate your feedback on the new design.
+follow-up|noun|A later action taken after an initial contact.|The sales representative scheduled a follow-up call.
+inquiry|noun|A request for information.|We received an inquiry about bulk pricing.
+inform|verb|To tell someone important information.|Please inform all staff about the schedule change.
+instruction|noun|A direction explaining how to do something.|Read each instruction before using the machine.
+memo|noun|A short written message used within an organization.|The manager sent a memo about office security.
+notification|noun|An official message about a change or event.|You will receive a notification when the order ships.
+persuade|verb|To convince someone to do or believe something.|The presentation helped persuade the client.
+presentation|noun|A talk that explains information to an audience.|She prepared a presentation for potential investors.
+publicize|verb|To make something widely known.|We will publicize the event on social media.
+recipient|noun|The person who receives something.|Check the recipient's address before sending the file.
+respond|verb|To reply to a message or request.|Please respond to the survey by Friday.
+summarize|verb|To state the main points briefly.|Could you summarize the meeting's key decisions?
+accounting|noun|The work of recording and checking financial information.|The accounting team completed the monthly report.
+allocate|verb|To assign money, time, or resources for a purpose.|We will allocate more funds to employee training.
+annual|adjective|Happening once each year.|The company published its annual financial statement.
+asset|noun|Something valuable that a person or company owns.|The building is an important company asset.
+audit|noun|An official examination of financial records.|The external audit begins next week.
+balance|noun|The amount of money remaining in an account.|Please check your account balance before payment.
+billing|noun|The process of preparing and sending invoices.|Contact the billing office if you notice an error.
+budget|noun|A plan for how money will be spent.|The department stayed within its annual budget.
+capital|noun|Money or resources used to start or grow a business.|The company needs additional capital to expand.
+cash flow|noun|Money moving into and out of a business.|Strong cash flow helps a company pay its expenses.
+commission|noun|Payment based on the amount of business generated.|Sales employees receive a commission on each contract.
+compensate|verb|To pay someone for work or a loss.|The airline agreed to compensate affected passengers.
+cost|noun|The amount of money needed for something.|We must reduce production costs this quarter.
+credit|noun|An arrangement allowing payment at a later time.|The supplier extended credit to approved customers.
+currency|noun|Money used in a particular country.|The invoice lists the amount in local currency.
+deficit|noun|An amount by which spending exceeds income.|The project ended the year with a small deficit.
+deposit|noun|Money paid in advance or placed in an account.|A deposit is required to confirm the booking.
+discount|noun|A reduction from the usual price.|Members receive a ten percent discount.
+dividend|noun|Part of a company's profit paid to shareholders.|The board approved a quarterly dividend.
+expense|noun|Money spent on something needed for work or business.|Keep receipts for every travel expense.
+fee|noun|An amount charged for a service.|The bank charges a small processing fee.
+finance|noun|The management of money and financial activities.|She works in the corporate finance department.
+forecast|noun|An estimate of what is likely to happen.|The sales forecast predicts steady growth.
+invoice|noun|A document requesting payment for goods or services.|We issued an invoice after completing the service.
+liability|noun|A legal or financial responsibility.|The agreement limits the company's liability.
+payroll|noun|The system used to pay employees.|Payroll is processed on the last business day.
+profit|noun|Money remaining after business expenses are paid.|The new service generated a healthy profit.
+refund|noun|Money returned after a purchase or payment.|Customers may request a refund within thirty days.
+revenue|noun|Money earned by a business from its activities.|Subscription revenue increased during the quarter.
+transaction|noun|An exchange or business activity involving money.|The system records every payment transaction.
+applicant|noun|Someone who applies for a job or opportunity.|Each applicant must submit a completed form.
+assessment|noun|An evaluation of someone's ability or performance.|The role includes a short skills assessment.
+benefit|noun|An advantage or extra reward provided by an employer.|Health insurance is one of the job benefits.
+candidate|noun|A person being considered for a job.|Three candidates were invited to the final interview.
+certificate|noun|An official document proving completion or achievement.|You will receive a certificate after the course.
+competency|noun|An ability or skill needed to do a job well.|Communication is a key competency for this role.
+conduct|verb|To organize and carry out an activity.|The HR team will conduct interviews next week.
+credential|noun|Evidence of someone's qualifications or experience.|Please bring your professional credentials to the interview.
+diversity|noun|The presence of different types of people or ideas.|The organization values diversity in its workforce.
+eligible|adjective|Qualified to receive or take part in something.|Full-time staff are eligible for this benefit.
+enroll|verb|To register for a course or program.|Employees can enroll in the workshop online.
+evaluation|noun|A formal judgment of quality or performance.|The manager completed each employee's evaluation.
+experience|noun|Knowledge or skill gained from doing something.|Previous customer service experience is preferred.
+incentive|noun|A reward intended to encourage a particular action.|The company introduced an incentive for high performance.
+interview|noun|A formal conversation used to assess a job candidate.|Her second interview will be held online.
+job opening|noun|A position available for someone to fill.|There is a job opening in the research team.
+leadership|noun|The ability to guide and motivate a group.|The training program develops leadership skills.
+mentor|noun|An experienced person who provides guidance.|Each new employee is assigned a mentor.
+negotiate|verb|To discuss terms to reach an agreement.|The recruiter will negotiate the salary package.
+overtime|noun|Time worked beyond regular working hours.|Employees must obtain approval before working overtime.
+performance|noun|How well a person or organization does a task.|The review focuses on individual performance.
+qualification|noun|A skill, certificate, or ability needed for a job.|The position requires a relevant qualification.
+reference|noun|A person who can provide information about your work.|The employer contacted two professional references.
+relocate|verb|To move to a different place for work or life.|The company offered to help her relocate.
+resume|noun|A document summarizing work history and skills.|Please attach your resume to the application.
+retirement|noun|The period after a person stops working permanently.|The company offers a retirement savings plan.
+salary|noun|A regular fixed payment for work.|The advertised salary depends on experience.
+training|noun|Activities that help someone learn job-related skills.|All staff must complete safety training.
+workforce|noun|All the people who work for an organization.|The company plans to expand its workforce.
+promotion|noun|Movement to a higher position at work.|She received a promotion after leading the project.
+advertise|verb|To tell the public about a product or service.|The company will advertise its new service online.
+campaign|noun|A planned series of marketing activities.|The summer campaign increased website traffic.
+client|noun|A person or company that pays for professional services.|We arranged a meeting with an important client.
+competitive|adjective|Able to succeed against other businesses.|We need competitive prices to attract new buyers.
+consumer|noun|A person who buys goods or services for personal use.|The survey examines consumer preferences.
+contract|noun|A legally enforceable agreement.|Both companies signed the contract yesterday.
+conversion|noun|The act of turning interest into a completed sale.|The redesigned page improved our conversion rate.
+coupon|noun|A document or code that gives a price reduction.|Customers can use the coupon at checkout.
+customer|noun|A person who purchases goods or services.|Customer satisfaction is our top priority.
+demand|noun|The desire or need for a product or service.|Demand for the new model remains strong.
+demographic|noun|A group defined by characteristics such as age or income.|The campaign targets a younger demographic.
+endorse|verb|To publicly support or recommend a product.|A popular athlete agreed to endorse the brand.
+estimate|noun|An approximate calculation of a price or amount.|The contractor provided a cost estimate.
+lead|noun|A person or company that might become a customer.|The trade show generated several promising sales leads.
+launch|verb|To introduce a new product or service.|The team plans to launch the app in January.
+market|noun|The group of buyers for a product or service.|We hope to enter a new international market.
+merchandise|noun|Products offered for sale.|The store displayed seasonal merchandise near the entrance.
+offer|noun|A proposal to provide something at certain terms.|The customer accepted our special offer.
+order|noun|A request to buy goods or services.|Your order will be processed within two days.
+outreach|noun|Efforts to contact and engage potential customers.|Our outreach program connects us with local businesses.
+pricing|noun|The process of deciding how much to charge.|The team is reviewing its pricing strategy.
+product|noun|Something made or offered for sale.|The new product has received positive reviews.
+purchase|verb|To buy goods or services.|Customers may purchase tickets through our website.
+quota|noun|A required sales amount or target.|The sales team exceeded its monthly quota.
+retail|noun|The sale of goods directly to consumers.|The company operates twenty retail stores.
+sales target|noun|A planned amount of sales to achieve.|We reached our sales target ahead of schedule.
+subscription|noun|An agreement to pay regularly for continued access.|The service offers a monthly subscription.
+supplier|noun|A company that provides goods or materials.|Our supplier confirmed the delivery date.
+warranty|noun|A promise to repair or replace a faulty product.|The laptop comes with a two-year warranty.
+wholesale|adjective|Related to selling goods in large quantities to businesses.|Wholesale customers receive lower unit prices.
+acquire|verb|To obtain something, often through purchase.|The company plans to acquire new production equipment.
+assemble|verb|To put separate parts together.|Workers assemble the products at the main factory.
+capacity|noun|The maximum amount something can hold or produce.|The factory is operating at full capacity.
+cargo|noun|Goods carried by a ship, aircraft, or vehicle.|The cargo arrived at the port this morning.
+consignment|noun|A shipment of goods sent to someone.|The consignment is waiting for customs clearance.
+coordinate|verb|To organize people or activities so they work together.|The logistics team will coordinate the deliveries.
+courier|noun|A person or company that delivers packages.|A courier collected the documents at noon.
+dispatch|verb|To send goods or people to a destination.|The warehouse will dispatch the order today.
+equipment|noun|Tools or machines needed for a particular job.|All equipment must pass a safety inspection.
+facility|noun|A building or place designed for a particular purpose.|The new facility will increase production capacity.
+freight|noun|Goods transported in large quantities.|Air freight is faster but usually more expensive.
+implement|verb|To put a plan or decision into action.|We will implement the new system next month.
+import|verb|To bring goods into a country for sale or use.|The retailer imports clothing from several countries.
+inspect|verb|To examine something carefully.|Technicians inspect every machine before use.
+installation|noun|The act of putting equipment in place for use.|Installation of the new system starts on Monday.
+logistics|noun|The planning and movement of goods or resources.|Our logistics partner manages international deliveries.
+manufacturer|noun|A company that makes products.|The manufacturer recalled the affected devices.
+maintenance|noun|Work that keeps equipment or buildings in good condition.|Regular maintenance prevents unexpected breakdowns.
+operate|verb|To control or run a machine or organization.|Only trained staff may operate this equipment.
+optimize|verb|To make something as effective as possible.|We adjusted the route to optimize delivery times.
+packaging|noun|Materials used to protect and present a product.|The new packaging uses recyclable materials.
+procurement|noun|The process of obtaining goods or services.|The procurement team selected a new vendor.
+production|noun|The process of making goods.|Production will increase during the holiday season.
+quality control|noun|The process of checking that products meet standards.|Quality control identified a problem with the shipment.
+shipment|noun|A quantity of goods sent from one place to another.|The shipment is expected to arrive on Thursday.
+stock|noun|Goods available for sale or use.|We need to replenish stock before the promotion.
+storage|noun|The process or space used for keeping items.|Additional storage is available in the basement.
+streamline|verb|To make a process simpler and more efficient.|The software helps streamline order processing.
+warehouse|noun|A large building used to store goods.|The products are packed at the central warehouse.
+yield|noun|The amount produced by a process or investment.|The new method increased the factory's yield.
+accommodation|noun|A place to stay while traveling.|The company arranged accommodation near the office.
+airport|noun|A place where aircraft take off and land.|Please arrive at the airport two hours early.
+boarding|noun|The process of getting onto a plane or other vehicle.|Boarding begins at Gate 12 at 8:30.
+booking|noun|An arrangement to reserve a place or service.|You will receive an email confirming your booking.
+cancellation|noun|The act of ending a planned arrangement.|The hotel allows free cancellation until Friday.
+check-in|noun|The process of registering when arriving somewhere.|Online check-in opens twenty-four hours before departure.
+connection|noun|A second flight or train in a journey.|We have a short connection in Singapore.
+destination|noun|The place someone is traveling to.|Please confirm your final destination.
+departure|noun|The act or time of leaving a place.|The train's departure has been delayed.
+itinerary|noun|A planned route or schedule for a trip.|The travel agent emailed our itinerary.
+luggage|noun|Bags and suitcases used while traveling.|Please collect your luggage after landing.
+passport|noun|An official document used for international travel.|Your passport must be valid for six more months.
+reservation|noun|An arrangement to keep a seat, room, or service available.|We made a reservation for three guests.
+shuttle|noun|A vehicle making regular short trips between locations.|A free shuttle runs between the hotel and airport.
+terminal|noun|A building used by passengers at an airport or station.|Our flight leaves from Terminal 2.
+tourism|noun|Travel for pleasure and the services supporting it.|Tourism is a major part of the local economy.
+transfer|noun|A change from one vehicle or location to another.|The ticket includes a transfer to the city center.
+transportation|noun|The movement of people or goods.|Public transportation is convenient in this area.
+travel allowance|noun|Money provided to cover business travel costs.|Employees receive a daily travel allowance.
+visa|noun|Official permission to enter a country.|Check whether you need a visa before traveling.
+availability|noun|The state of being free or ready for use.|Please check room availability for next weekend.
+delay|noun|A situation in which something happens later than planned.|A weather delay affected several flights.
+fare|noun|The price paid for a journey.|The train fare includes a reserved seat.
+flight|noun|A journey made by airplane.|My flight is scheduled to arrive at 6 p.m.
+hospitality|noun|The service of welcoming and caring for guests.|She has five years of experience in hospitality.
+lodging|noun|Temporary accommodation during a trip.|The conference fee does not include lodging.
+arrival|noun|The act or time of reaching a destination.|Please notify us of your expected arrival time.
+excursion|noun|A short trip taken for pleasure or education.|The conference offers an optional city excursion.
+reimburse|verb|To repay someone for money they spent.|The company will reimburse approved travel expenses.
+venue|noun|The place where an event takes place.|The event venue is close to the central station.
+access|noun|The ability or permission to use something.|Staff need authorization to access customer records.
+application|noun|A software program designed for a particular task.|The application lets users track deliveries.
+backup|noun|A spare copy of electronic information.|Create a backup before updating the software.
+browser|noun|A program used to view websites.|The portal works in every modern browser.
+cloud|noun|Remote internet-based computing and storage services.|Files are stored securely in the cloud.
+compatibility|noun|The ability of systems or devices to work together.|The update improves compatibility with older devices.
+cybersecurity|noun|The protection of systems and data from digital threats.|All staff must complete cybersecurity training.
+database|noun|An organized collection of information.|The database contains customer order histories.
+device|noun|A piece of electronic equipment.|You can access your account from any device.
+digital|adjective|Using electronic or computer-based technology.|The company is moving to digital records.
+download|verb|To copy data from the internet to a device.|You can download the report as a PDF.
+encrypt|verb|To turn information into a protected code.|The system will encrypt all sensitive files.
+integration|noun|The process of connecting systems so they work together.|The integration reduced duplicate data entry.
+interface|noun|The part of a system through which users interact.|The new interface is easier to navigate.
+login|noun|The information or process used to enter an account.|Contact support if you have login problems.
+network|noun|Connected computers or people that share information.|The office network will be upgraded tonight.
+platform|noun|A technology system supporting applications or services.|Our learning platform is available on mobile devices.
+privacy|noun|The protection of personal information.|The new settings give users more control over privacy.
+reboot|verb|To restart a computer or device.|Please reboot your computer after installation.
+remote|adjective|Located far away or accessed from another place.|The software supports remote technical assistance.
+resolution|noun|The clarity of an image or digital display.|Choose a higher resolution for printed graphics.
+software|noun|Programs that make computers perform tasks.|The department purchased new accounting software.
+server|noun|A computer that provides data or services to other computers.|The server will be offline for maintenance.
+system|noun|A set of connected parts working together.|The inventory system updates quantities automatically.
+troubleshoot|verb|To identify and solve a technical problem.|The technician will troubleshoot the connection issue.
+upgrade|verb|To replace something with a better version.|We plan to upgrade the computers next year.
+update|noun|A new version that improves or changes something.|The latest update fixes several minor issues.
+user-friendly|adjective|Easy for people to learn and use.|The redesigned website is more user-friendly.
+virtual|adjective|Existing or conducted online rather than in person.|The company hosted a virtual workshop.
+wireless|adjective|Using signals instead of physical cables.|The meeting rooms have wireless internet access.
+amenity|noun|A useful feature offered by a building or place.|The building includes several amenities for employees.
+construction|noun|The activity of building something.|Construction of the warehouse began last month.
+corridor|noun|A passage connecting rooms in a building.|The meeting room is at the end of the corridor.
+renovation|noun|Work that improves or repairs an existing building.|The hotel will close briefly for renovation.
+commercial|adjective|Related to business or trade.|The property is suitable for commercial use.
+contractor|noun|A person or company hired to perform particular work.|The contractor will finish the repairs on Friday.
+lease|noun|A legal agreement to rent property for a period.|The office lease expires next summer.
+tenant|noun|A person or business that rents property.|The landlord notified each tenant about the repairs.
+property|noun|A building or land owned by someone.|The company bought property near the airport.
+premises|noun|The buildings and land used by an organization.|Visitors must sign in when entering the premises.
+rent|noun|Money paid regularly to use property.|The monthly rent includes basic utilities.
+utilities|noun|Services such as electricity, water, and gas.|The landlord is responsible for building utilities.
+expansion|noun|An increase in size or scope.|The office expansion will create more meeting spaces.
+entrance|noun|The place where someone enters a building.|Use the main entrance after six o'clock.
+occupancy|noun|The number of people using a building or room.|The hotel reported high occupancy this weekend.
+floor plan|noun|A drawing showing how rooms are arranged.|The architect sent us the revised floor plan.
+furnished|adjective|Supplied with furniture.|The company rented a furnished office for six months.
+location|noun|The place where something is situated.|The new store's location is convenient for commuters.
+signage|noun|Signs used to give information or directions.|Clear signage helps visitors find the reception desk.
+lobby|noun|An entrance area inside a building.|Please meet your guest in the lobby.
+meter|noun|A device that measures how much of something is used.|The technician will check the electricity meter.
+office space|noun|An area of a building used for office work.|We need more office space for the growing team.
+parking|noun|An area or service for leaving vehicles.|Free parking is available behind the building.
+renovate|verb|To repair or improve a building.|The company plans to renovate its headquarters.
+square footage|noun|The size of a space measured in square feet.|The agent confirmed the office's square footage.
+safety|noun|The condition of being protected from danger.|Employee safety is a priority at the factory.
+site|noun|A place where construction or work takes place.|The project manager visited the construction site.
+accessibility|noun|How easy a place or service is to reach or use.|The renovation will improve wheelchair accessibility.
+landlord|noun|A person or company that rents out property.|The landlord approved the requested improvements.
+comply|verb|To follow a rule or requirement.|All contractors must comply with safety rules.
+compliance|noun|The act of following laws and requirements.|The company conducts regular compliance checks.
+regulation|noun|An official rule made by an authority.|The new regulation affects imported goods.
+agreement|noun|An arrangement accepted by two or more parties.|Both parties reached an agreement on delivery dates.
+obligation|noun|A duty that someone is legally or morally required to perform.|The contract describes each party's obligations.
+approval|noun|Official permission to proceed.|We are waiting for the director's approval.
+authorize|verb|To give official permission.|Only managers may authorize large purchases.
+breach|noun|A failure to follow an agreement or rule.|Late delivery may be considered a breach of contract.
+clause|noun|A separate section of a legal document.|Please read the cancellation clause carefully.
+condition|noun|A requirement that must be satisfied.|Payment is due under the conditions of the contract.
+consent|noun|Permission given for something to happen.|The company requested consent before collecting data.
+copyright|noun|The legal right to control use of original work.|The images are protected by copyright.
+disclosure|noun|The act of making information known.|The agreement requires disclosure of potential conflicts.
+dispute|noun|A disagreement between people or organizations.|The two companies resolved the payment dispute.
+enforce|verb|To make sure a law or rule is followed.|Management will enforce the new security policy.
+guarantee|noun|A formal promise about quality or performance.|The service comes with a satisfaction guarantee.
+guideline|noun|Advice or a rule for doing something properly.|Please follow the updated design guidelines.
+license|noun|Official permission to do or use something.|The business renewed its operating license.
+mandatory|adjective|Required by a rule or law.|Safety training is mandatory for all employees.
+permit|noun|An official document allowing a particular activity.|The contractor obtained a construction permit.
+prohibit|verb|To officially forbid an activity.|Company policy prohibits unauthorized downloads.
+restriction|noun|A limit on what someone can do.|Travel restrictions may affect the schedule.
+requirement|noun|Something that must be done or provided.|Experience with spreadsheets is a job requirement.
+standard|noun|An agreed level of quality or performance.|All products must meet strict safety standards.
+terms|noun|The conditions of an agreement.|Please review the payment terms before signing.
+violation|noun|An action that breaks a law or rule.|The inspection found no safety violations.
+validity|noun|The state of being legally or officially acceptable.|Please confirm the validity of your permit.
+verify|verb|To check that information is correct or true.|We need to verify the customer's address.
+certify|verb|To officially state that something meets standards.|An independent agency will certify the equipment.
+conform|verb|To meet a standard or follow a rule.|All materials must conform to the specifications.
+analyze|verb|To examine information carefully to understand it.|The team will analyze customer survey results.
+benchmark|noun|A standard used to compare performance.|Last year's results provide a useful benchmark.
+collaborate|verb|To work together toward a common goal.|The two departments will collaborate on the launch.
+consensus|noun|General agreement among a group.|The committee reached a consensus after discussion.
+constraint|noun|A limit that affects what can be achieved.|The project has strict budget constraints.
+deliverable|noun|A specific result or item a project must produce.|The first deliverable is a detailed project plan.
+efficiency|noun|The ability to work well without wasting resources.|Automation increased the team's efficiency.
+feasibility|noun|How possible or practical a plan is.|We conducted a feasibility study before investing.
+goal|noun|A result that someone is working to achieve.|Our main goal is to improve customer satisfaction.
+initiative|noun|A new plan intended to solve a problem or make progress.|The initiative focuses on reducing waste.
+insight|noun|A useful understanding gained from information.|The research provided valuable market insights.
+milestone|noun|An important stage in the progress of a project.|Completing the prototype was a major milestone.
+objective|noun|A specific result that a plan aims to achieve.|Each team has a clear quarterly objective.
+outcome|noun|The result of an action or process.|We will measure the outcomes of the training program.
+prioritize|verb|To decide which tasks are most important.|The team must prioritize urgent customer requests.
+productivity|noun|The amount of useful work produced in a given time.|The new tools improved employee productivity.
+resource|noun|Something useful, such as money, time, or staff.|We need additional resources to finish the project.
+risk|noun|The possibility that something bad may happen.|The manager identified several project risks.
+strategy|noun|A long-term plan for reaching a goal.|Our growth strategy focuses on existing customers.
+sustainable|adjective|Able to continue without causing serious harm or waste.|The company invested in sustainable packaging.
+target|noun|A planned level of achievement.|The team met its quarterly performance target.
+timeline|noun|A plan showing the sequence and timing of activities.|The client requested an updated project timeline.
+trend|noun|A general direction in which something is changing.|The report identifies important industry trends.
+viable|adjective|Capable of working successfully in practice.|The team explored several viable solutions.
+adapt|verb|To change in response to new conditions.|Businesses must adapt to changing customer needs.
+anticipate|verb|To expect something and prepare for it.|We anticipate higher demand during the holidays.
+contribute|verb|To provide effort or resources toward a result.|Every team member can contribute ideas.
+evaluate|verb|To judge the quality or effectiveness of something.|We will evaluate the campaign after it ends.
+improve|verb|To make something better.|The new process should improve delivery speed.
+innovate|verb|To introduce new ideas, methods, or products.|The company invests in research to innovate.
+measure|verb|To determine the size or level of something.|We measure progress using clear performance indicators.
+`;
+const WORDS = WORD_DATA.trim().split('\n').map(line => {
+  const [word, partOfSpeech, definition, example] = line.trim().split('|');
+  return { word, partOfSpeech, definition, example };
+});
+const WORD_MAP = new Map(WORDS.map(word => [word.word, word]));
+const DAY_SIZE = 10;
+const BASE_DAY = Math.floor(Date.UTC(2026, 10, 16) / 86400000);
+const RECORDS_KEY = 'tenfold:word-records:v2';
+const THEME_KEY = 'tenfold:theme:v2';
+let records = {};
+let activeTab = 'today';
+let currentDate = '';
+let toastTimeout;
+try { const value = JSON.parse(localStorage.getItem(RECORDS_KEY) || '{}'); if(value && typeof value === 'object' && !Array.isArray(value)) records=value; } catch(e) { records={}; }
+function saveRecords(){ try { localStorage.setItem(RECORDS_KEY, JSON.stringify(records)); return true; } catch(e) { notify('Your browser could not save this change.'); return false; } }
+function dayNumber(date){return Math.floor(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000)}
+function dateKey(date){return [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-')}
+function mulberry32(seed){return function(){let t=seed+=0x6D2B79F5;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296;}}
+function shuffledWords(seed){const arr=[...WORDS];const rand=mulberry32(seed);for(let i=arr.length-1;i>0;i--){let j=Math.floor(rand()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
+function todaysWords(){const elapsed=dayNumber(new Date())-BASE_DAY;const daysPerCycle=WORDS.length/DAY_SIZE;const cycle=Math.floor(elapsed/daysPerCycle);const day=((elapsed%daysPerCycle)+daysPerCycle)%daysPerCycle;return shuffledWords((cycle+2037)*7919).slice(day*DAY_SIZE,(day+1)*DAY_SIZE)}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function notify(message){const el=document.getElementById('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>el.classList.remove('show'),2400);}
+function renderCard(w,number,isSavedList=false){const record=records[w.word]||{};const state=record.state;const reviewed=record.reviewedDate===currentDate;const cardState=state==='saved'?'saved':state==='skipped'?'skipped':'';const word=escapeHtml(w.word);return `<article class="word-card ${cardState}"><div class="word-meta"><div class="word-title"><h3>${word}</h3><span class="pos">${escapeHtml(w.partOfSpeech)}</span></div><div class="number">${isSavedList?'SAVED':String(number).padStart(2,'0')+' / 10'}</div></div><p class="definition">${escapeHtml(w.definition)}</p><p class="example">“${escapeHtml(w.example)}”</p><div class="card-footer"><div class="actions"><button class="btn" data-action="pronounce" data-word="${word}" aria-label="Listen to ${word}"><span class="symbol" aria-hidden="true">◖))</span> Listen</button><button class="btn quiet" data-action="example" data-word="${word}">Listen to example</button></div><div class="actions">${isSavedList?`<button class="btn quiet" data-action="remove" data-word="${word}">Remove</button>`:`<button class="btn ${state==='saved'?'':'primary'}" data-action="keep" data-word="${word}">${state==='saved'?(reviewed?'✓ Saved':'✓ Review & keep'):'＋ Keep'}</button><button class="btn quiet" data-action="skip" data-word="${word}">${state==='skipped' && reviewed?'↶ Undo':state==='skipped'?'↷ Review as skipped':'Skip'}</button>`}</div></div>${!isSavedList && state?`<div class="status ${state==='saved'?'keep':'skip'}" style="margin-top:10px">${state==='saved'?'✓ In your wordbook':'— Skipped'}${reviewed?' · Reviewed today':''}</div>`:''}</article>`;}
+function savedItems(){return WORDS.filter(w=>records[w.word]?.state==='saved').sort((a,b)=>a.word.localeCompare(b.word));}
+function renderToday(){const now=new Date();const dayWords=todaysWords();document.getElementById('headerDate').textContent=now.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}).toUpperCase();document.getElementById('todaySubtitle').textContent=now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+' · 10 words';document.getElementById('todayWords').innerHTML=dayWords.map((word,i)=>renderCard(word,i+1)).join('');const reviewed=dayWords.filter(w=>records[w.word]?.reviewedDate===currentDate).length;const kept=dayWords.filter(w=>records[w.word]?.reviewedDate===currentDate&&records[w.word]?.state==='saved').length;const skipped=dayWords.filter(w=>records[w.word]?.reviewedDate===currentDate&&records[w.word]?.state==='skipped').length;document.getElementById('progressRing').style.setProperty('--progress',(reviewed*10)+'%');document.getElementById('reviewedCount').textContent=reviewed+'/10';document.getElementById('keptCount').textContent=kept;document.getElementById('skippedCount').textContent=skipped;}
+function renderSaved(){const saved=savedItems();const query=document.getElementById('searchWords').value.toLowerCase().trim();const matches=saved.filter(w=>(w.word+' '+w.definition+' '+w.example).toLowerCase().includes(query));document.getElementById('savedCounter').textContent=saved.length;document.getElementById('totalSaved').textContent=saved.length+' saved';document.getElementById('savedSubtitle').textContent=saved.length+' saved '+(saved.length===1?'word':'words');document.getElementById('savedWords').innerHTML=matches.length?matches.map((w,i)=>renderCard(w,i+1,true)).join(''):`<div class="empty"><div class="empty-icon" aria-hidden="true">✦</div><h3>${saved.length?'No matching words yet':'Your wordbook starts here.'}</h3><p>${saved.length?'Try a different search.':'Choose Keep on today\'s words to build your personal collection.'}</p></div>`;}
+function renderAll(){currentDate=dateKey(new Date());renderToday();renderSaved();document.getElementById('wordBankSize').textContent=WORDS.length+' words';}
+function changeTab(tab){activeTab=tab;document.getElementById('todayPanel').classList.toggle('hidden',tab!=='today');document.getElementById('wordbookPanel').classList.toggle('hidden',tab!=='wordbook');document.getElementById('todayTab').setAttribute('aria-selected',tab==='today');document.getElementById('wordbookTab').setAttribute('aria-selected',tab==='wordbook');}
+function setTheme(theme){document.documentElement.dataset.theme=theme;const dark=theme==='dark';document.getElementById('themeGlyph').textContent=dark?'☼':'☾';document.getElementById('themeLabel').textContent=dark?'Light mode':'Dark mode';document.querySelector('meta[name="theme-color"]').content=dark?'#101a17':'#f6f6f1';try{localStorage.setItem(THEME_KEY,theme)}catch(e){}}
+function speak(text){if(!('speechSynthesis' in window)){notify('Speech playback is not supported in this browser.');return;}const synth=window.speechSynthesis;synth.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang='en-US';utterance.rate=.86;utterance.pitch=1;const voices=synth.getVoices();utterance.voice=voices.find(v=>/^en-US/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang))||null;synth.speak(utterance);}
+function updateCountdown(){const now=new Date();const tomorrow=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);let delta=Math.max(0,Math.floor((tomorrow.getTime()-now.getTime())/1000));const hours=Math.floor(delta/3600);delta%=3600;const minutes=Math.floor(delta/60);const seconds=delta%60;document.getElementById('countdown').textContent=[hours,minutes,seconds].map(v=>String(v).padStart(2,'0')).join(':');const key=dateKey(now);if(key!==currentDate){renderAll();notify('A fresh set of 10 words is ready!');}}
+function changeState(word,state){const prior=records[word]||{};if(state==='skipped'&&prior.state==='skipped'&&prior.reviewedDate===currentDate){delete records[word];notify('Choice undone.');}else{records[word]={state,reviewedDate:currentDate,updatedAt:new Date().toISOString()};notify(state==='saved'?'Added to your wordbook.':'Word skipped.');}saveRecords();renderAll();}
+document.addEventListener('click',event=>{const btn=event.target.closest('[data-action]');if(!btn)return;const word=btn.getAttribute('data-word');const item=WORD_MAP.get(word);if(!item)return;const action=btn.dataset.action;if(action==='pronounce')speak(item.word);if(action==='example')speak(item.example);if(action==='keep')changeState(word,'saved');if(action==='skip')changeState(word,'skipped');if(action==='remove'){delete records[word];saveRecords();renderAll();notify('Removed from your wordbook.');}});
+document.getElementById('todayTab').addEventListener('click',()=>changeTab('today'));
+document.getElementById('wordbookTab').addEventListener('click',()=>changeTab('wordbook'));
+document.getElementById('themeButton').addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+document.getElementById('searchWords').addEventListener('input',renderSaved);
+function downloadFile(filename,content,mime){const blob=new Blob([content],{type:mime});const url=URL.createObjectURL(blob);const anchor=document.createElement('a');anchor.href=url;anchor.download=filename;document.body.appendChild(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}
+document.getElementById('exportCsv').addEventListener('click',()=>{const rows=[['Word','Part of speech','Definition','Example'],...savedItems().map(w=>[w.word,w.partOfSpeech,w.definition,w.example])];const csv='\uFEFF'+rows.map(row=>row.map(cell=>'"'+String(cell).replace(/"/g,'""')+'"').join(',')).join('\r\n');downloadFile('tenfold-wordbook.csv',csv,'text/csv;charset=utf-8');notify('Your CSV has been exported.');});
+document.getElementById('exportBackup').addEventListener('click',()=>{downloadFile('tenfold-backup.json',JSON.stringify({app:'Tenfold',version:2,exportedAt:new Date().toISOString(),records},null,2),'application/json');notify('Your wordbook backup is ready.');});
+document.getElementById('importBackup').addEventListener('click',()=>document.getElementById('backupFile').click());
+document.getElementById('backupFile').addEventListener('change',async event=>{const file=event.target.files?.[0];if(!file)return;try{if(file.size>1024*1024)throw new Error('Backup file is too large.');const backup=JSON.parse(await file.text());if(backup.app!=='Tenfold'||!backup.records||typeof backup.records!=='object')throw new Error('This is not a Tenfold backup.');let count=0;for(const [word,r] of Object.entries(backup.records)){if(WORD_MAP.has(word)&&r&&['saved','skipped'].includes(r.state)){records[word]={state:r.state,updatedAt:typeof r.updatedAt==='string'?r.updatedAt:new Date().toISOString(),reviewedDate:typeof r.reviewedDate==='string'?r.reviewedDate:''};count++;}}saveRecords();renderAll();notify('Restored '+count+' word records.');}catch(e){notify(e.message||'Could not restore this backup.');}event.target.value='';});
+window.addEventListener('focus',updateCountdown);document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateCountdown();});
+window.addEventListener('pageshow',updateCountdown);
+setTheme(document.documentElement.dataset.theme||'light');renderAll();updateCountdown();setInterval(updateCountdown,1000);
+</script>
+</body></html>
